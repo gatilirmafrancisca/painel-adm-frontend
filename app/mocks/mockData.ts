@@ -1,6 +1,7 @@
 import type { UtmTag } from "~/types/utm.type";
 import type { Gato } from "~/types/gato.type";
 import type { Pedido, PendenteEscolha, Reserva, Rifa } from "~/types/rifa.type";
+import type { MetodoPagamento, Movimentacao, StatusMovimentacao } from "~/types/financeiro.type";
 
 // Dados fictícios usados apenas quando VITE_MOCK_API=true (ver app/mocks/mockApi.ts).
 
@@ -29,10 +30,13 @@ function imagemGato(fundo: string, pelo: string, detalhe = pelo): string {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
+/** Id no formato de ObjectId (24 hex), como o backend real: o filtro e o lançamento por gato validam esse formato. */
+export const gatoIdMock = (n: number) => `6650a0f0c0ffee${n.toString(16).padStart(10, "0")}`;
+
 // Funções (e não constantes) para que nada disso seja montado nem entre no bundle quando o mock está desligado.
 export const gatosMock = (): Gato[] => [
   {
-    id: "mock-1",
+    id: gatoIdMock(1),
     nome: "Mingau",
     idade: 24,
     sexo: "Macho",
@@ -53,7 +57,7 @@ export const gatosMock = (): Gato[] => [
     ],
   },
   {
-    id: "mock-2",
+    id: gatoIdMock(2),
     nome: "Pantera",
     idade: 36,
     sexo: "Fêmea",
@@ -69,7 +73,7 @@ export const gatosMock = (): Gato[] => [
     imagemUrl: [imagemGato("#ffe8cf", "#2b2b2b", "#3d3d3d")],
   },
   {
-    id: "mock-3",
+    id: gatoIdMock(3),
     nome: "Laranjinha",
     idade: 6,
     sexo: "Macho",
@@ -85,7 +89,7 @@ export const gatosMock = (): Gato[] => [
     imagemUrl: [imagemGato("#e3f2fd", "#ff9d3b", "#ffc285"), imagemGato("#fff4d6", "#ff9d3b", "#ffc285")],
   },
   {
-    id: "mock-4",
+    id: gatoIdMock(4),
     nome: "Frida",
     idade: 48,
     sexo: "Fêmea",
@@ -102,7 +106,7 @@ export const gatosMock = (): Gato[] => [
     imagemUrl: [imagemGato("#f3e5f5", "#c97b3c", "#f5f5f5")],
   },
   {
-    id: "mock-5",
+    id: gatoIdMock(5),
     nome: "Tigrão",
     idade: 60,
     sexo: "Macho",
@@ -118,7 +122,7 @@ export const gatosMock = (): Gato[] => [
     imagemUrl: [imagemGato("#d9f0e3", "#8d6e4f", "#b39575")],
   },
   {
-    id: "mock-6",
+    id: gatoIdMock(6),
     nome: "Nuvem",
     idade: 18,
     sexo: "Fêmea",
@@ -134,7 +138,7 @@ export const gatosMock = (): Gato[] => [
     imagemUrl: [imagemGato("#fff4d6", "#9e9e9e", "#bdbdbd")],
   },
   {
-    id: "mock-7",
+    id: gatoIdMock(7),
     nome: "Sushi",
     idade: 30,
     sexo: "Macho",
@@ -150,7 +154,7 @@ export const gatosMock = (): Gato[] => [
     imagemUrl: [imagemGato("#e3e7ff", "#efe3cf", "#5d4037")],
   },
   {
-    id: "mock-8",
+    id: gatoIdMock(8),
     nome: "Paçoca",
     idade: 10,
     sexo: "Fêmea",
@@ -166,7 +170,7 @@ export const gatosMock = (): Gato[] => [
     imagemUrl: [imagemGato("#d9f0e3", "#5d4037", "#c97b3c")],
   },
   {
-    id: "mock-9",
+    id: gatoIdMock(9),
     nome: "Bigode",
     idade: 72,
     sexo: "Macho",
@@ -182,7 +186,7 @@ export const gatosMock = (): Gato[] => [
     imagemUrl: [imagemGato("#ffe8cf", "#2b2b2b", "#ffffff")],
   },
   {
-    id: "mock-10",
+    id: gatoIdMock(10),
     nome: "Canela",
     idade: 14,
     sexo: "Fêmea",
@@ -198,7 +202,7 @@ export const gatosMock = (): Gato[] => [
     imagemUrl: [imagemGato("#e3f2fd", "#ffffff", "#ff9d3b")],
   },
   {
-    id: "mock-11",
+    id: gatoIdMock(11),
     nome: "Pipoca",
     idade: 4,
     sexo: "Macho",
@@ -214,7 +218,7 @@ export const gatosMock = (): Gato[] => [
     imagemUrl: [imagemGato("#f3e5f5", "#ffffff", "#8d6e4f")],
   },
   {
-    id: "mock-12",
+    id: gatoIdMock(12),
     nome: "Amora",
     idade: 42,
     sexo: "Fêmea",
@@ -297,8 +301,97 @@ export const utmTagsMock = (): UtmTag[] => [
   { id: "utm-5", categoria: "MEDIUM", codigo: "ORGANICO", nome: "Orgânico", descricao: "Divulgação sem custo (posts, bio, compartilhamentos).", ativo: true, sistema: false },
   { id: "utm-6", categoria: "MEDIUM", codigo: "PAGO", nome: "Pago", descricao: "Anúncios e impulsionamentos pagos.", ativo: true, sistema: false },
   { id: "utm-7", categoria: "CAMPAIGN", codigo: "CAMPANHA_ESPECIFICA", nome: "Campanha específica", descricao: "Campanhas pontuais de arrecadação.", ativo: true, sistema: false },
+  { id: "utm-9", categoria: "SOURCE", codigo: "GOOGLE", nome: "Google Ads", descricao: "Anúncios pagos no Google (modelo de acompanhamento).", ativo: true, sistema: false },
   { id: "utm-8", categoria: "CAMPAIGN", codigo: "RIFA_SOLIDARIA", nome: "Rifa solidária", descricao: "Pagamentos da rifa. Separa a rifa das doações no financeiro.", ativo: true, sistema: true },
 ];
 
 /** No modo demo, estas tags contam como "já usadas" (exclusão dá 409, como no backend). */
 export const UTM_EM_USO_MOCK = new Set(["INSTAGRAM", "ORGANICO", "LANDING_PAGE"]);
+
+// ---------- financeiro (no backend real, coleção transferencias do banco principal) ----------
+
+/** Gerador pseudoaleatório com semente: os mesmos dados a cada recarga, sem depender de Math.random. */
+function sorteador(semente: number) {
+  let a = semente >>> 0;
+  const proximo = () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const de = <T,>(lista: readonly T[]): T => lista[Math.floor(proximo() * lista.length)];
+  return { proximo, de };
+}
+
+const ALFABETO_GCLID = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-";
+const DIA_MS = 24 * 60 * 60_000;
+
+/** Id no formato de ObjectId (24 hex). */
+export const transferenciaIdMock = (n: number) => `6751b0000000${n.toString(16).padStart(12, "0")}`;
+
+/**
+ * Cerca de 180 lançamentos fictícios espalhados pelos últimos 15 meses. Valores redondos e nomes de exemplo,
+ * para ninguém confundir com números reais do gatil. Alguns vêm do "Google Ads" com um gclid de teste.
+ */
+export const transferenciasMock = (): Movimentacao[] => {
+  const r = sorteador(2026);
+  const gatos = gatosMock().map((g) => ({ _id: g.id, nome: g.nome }));
+  const agora = Date.now();
+  const lista: Movimentacao[] = [];
+
+  for (let i = 1; i <= 180; i++) {
+    const saida = r.proximo() < 0.2;
+    const sorteioStatus = r.proximo();
+    const status: StatusMovimentacao = sorteioStatus < 0.85 ? "APROVADO" : sorteioStatus < 0.95 ? "PENDENTE" : "CANCELADO";
+    const confirmado = new Date(agora - Math.floor(r.proximo() * 450) * DIA_MS - Math.floor(r.proximo() * 600) * 60_000);
+    const criado = new Date(confirmado.getTime() + Math.floor(r.proximo() * 90) * 60_000);
+    const base = {
+      _id: transferenciaIdMock(i),
+      status,
+      dataConfirmacao: confirmado.toISOString(),
+      createdAt: criado.toISOString(),
+      updatedAt: criado.toISOString(),
+      gatoId: r.proximo() < 0.12 ? r.de(gatos) : null,
+    };
+
+    if (saida) {
+      const metodo: MetodoPagamento = r.de(["PIX", "TRANSFERENCIA_BANCARIA", "DINHEIRO"] as const);
+      lista.push({
+        ...base,
+        tipo: "SAIDA",
+        valor: r.de([80, 120, 180, 250, 400, 650]),
+        metodoPagamento: metodo,
+        nomeDoador: r.de(["Clínica Veterinária Exemplo", "Pet Shop Exemplo", "Distribuidora de Ração Exemplo"]),
+        descricao: r.de(["Ração (exemplo)", "Areia sanitária", "Consulta veterinária", "Vacinas", "Castração", "Medicamentos"]),
+      });
+      continue;
+    }
+
+    const doMercadoPago = r.proximo() < 0.7;
+    const anonimo = r.proximo() < 0.15;
+    const nome = anonimo ? "Anônimo" : r.de(NOMES);
+    const usuario = nome.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(" ", ".");
+    const origem = doMercadoPago ? r.de(["INSTAGRAM", "INSTAGRAM", "FACEBOOK", "LANDING_PAGE", "GOOGLE", "GOOGLE", null] as const) : null;
+    const google = origem === "GOOGLE";
+    const gclid = google && r.proximo() < 0.85
+      ? `TESTE-gclid-${Array.from({ length: 28 }, () => r.de(ALFABETO_GCLID.split(""))).join("")}`
+      : undefined;
+
+    lista.push({
+      ...base,
+      tipo: "ENTRADA",
+      valor: r.de([20, 25, 30, 50, 50, 75, 100, 100, 150, 200, 300, 500]),
+      metodoPagamento: doMercadoPago ? "MERCADO_PAGO" : r.de(["PIX", "DINHEIRO", "TRANSFERENCIA_BANCARIA"] as const),
+      nomeDoador: nome,
+      ...(doMercadoPago ? { mercadoPagoId: String(150_000_000_000 + i * 7919) } : {}),
+      ...(!anonimo && doMercadoPago && r.proximo() < 0.7 ? { emailDoador: `${usuario}@exemplo.com` } : {}),
+      ...(doMercadoPago ? {} : { descricao: r.de(["Doação na feira de adoção", "Bazar do gatil (exemplo)", "Doação em espécie"]) }),
+      ...(origem ? { utmSource: origem } : {}),
+      ...(google ? { utmMedium: "PAGO" } : origem ? { utmMedium: "ORGANICO" } : {}),
+      ...(origem && r.proximo() < 0.4 ? { utmCampaign: "CAMPANHA_ESPECIFICA" } : {}),
+      ...(gclid ? { gclid } : {}),
+    });
+  }
+  return lista;
+};
