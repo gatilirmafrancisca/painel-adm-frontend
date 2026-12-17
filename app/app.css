@@ -1,16 +1,82 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: brand · scope: app
+ * paper: oklch(97.5% 0.005 107) · accent: oklch(52% 0.1 157) · display: Inter · body: Inter
+ * nav: the panel's own sidebar · signature: the ledger, signed amounts in tabular numerals · states: loading, empty, error, full
+ * axes: light/grotesk-sans/chromatic-green · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V3 · weakest: V, the screen keeps the panel's own shell and palette on purpose; variety comes from the ledger rows, not a new layout */
+/* Hallmark · dismissed 74 · the gray and amber palette classes left in TabelaUtm and ExplicacaoUtm are the UTM page's existing styling; only its literal hex colours moved to tokens, the rest of the panel is not restyled */
+/* Hallmark · finish-review: subagent · 8 findings · 7 resolved (phone stats grid, phone status place, helper spacing, sticky dialog footer, demo badge, readable UTM codes, summary error recipe) · 1 left to owner: the shell's sidebar breakpoint */
 @import url('https://fonts.googleapis.com/css?family=Inter:700|Inter:400');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  /* Papéis de cor da tela Financeiro, derivados da paleta do painel (#368c5e, #1a5331, #1e1b1c, #f7f7f7...).
+     A marca foi escurecida um passo (de #368c5e para perto de #2f7a52) para o texto claro no botão passar AA. */
+  --color-marca: oklch(52% 0.1 157);
+  --color-marca-forte: oklch(39.5% 0.083 153.7);
+  --color-marca-suave: oklch(96.5% 0.016 157);
+  --color-tinta: oklch(22.6% 0.006 355.2);
+  --color-tinta-2: oklch(46.6% 0.009 106.8);
+  --color-tinta-3: oklch(53% 0.011 106.8);
+  --color-campo: oklch(63% 0.012 106.7);
+  --color-papel: oklch(97.5% 0.005 107);
+  --color-superficie: oklch(99.2% 0.005 107);
+  --color-linha: oklch(91.4% 0.008 106.6);
+  --color-linha-suave: oklch(95.1% 0.007 106.5);
+  --color-entrada: oklch(42% 0.09 155);
+  --color-saida: oklch(50% 0.148 31);
+  --color-erro: oklch(50% 0.18 28);
+  --color-erro-suave: oklch(96% 0.02 28);
+  --color-atencao: oklch(53% 0.13 52.9);
+  --color-atencao-suave: oklch(95% 0.031 67.4);
+  --color-info: oklch(46.2% 0.066 255.3);
+  --color-info-suave: oklch(96% 0.008 253.9);
+  --color-sucesso-suave: oklch(94.5% 0.019 157.9);
+  --color-foco: oklch(52% 0.16 155);
+  --color-veu: oklch(22.6% 0.006 355.2 / 0.45);
+}
+
+:root {
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
 }
 
 html,
 body {
   @apply bg-white dark:bg-gray-950;
+  overflow-x: clip;
 
   @media (prefers-color-scheme: dark) {
     color-scheme: dark;
+  }
+}
+
+@layer base {
+  /* Anel de foco do painel: aparece na hora, nunca anima. Componentes podem trocar o offset (campos usam o anel por dentro). */
+  :focus-visible {
+    outline: 2px solid var(--color-foco);
+    outline-offset: 2px;
+  }
+
+  /* O painel é claro mesmo com o sistema no modo escuro: o seletor de data nativo acompanha. */
+  input[type="date"] {
+    color-scheme: light;
+  }
+
+  dialog::backdrop {
+    background: var(--color-veu);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
