@@ -67,8 +67,12 @@ export default function App() {
       <Outlet />
       <ToastContainer />
       {MOCK_API_ENABLED && (
-        <div className="pointer-events-none fixed bottom-3 right-3 z-[100] rounded-full bg-[#ff9d3b] px-3 py-1 text-xs font-bold text-white shadow-md">
-          MODO DEMO — dados fictícios
+        // Aba presa à borda de cima: no celular cai no espaço vazio da barra verde, no desktop no respiro do topo da página.
+        <div
+          role="note"
+          className="pointer-events-none fixed left-1/2 top-0 z-[100] -translate-x-1/2 whitespace-nowrap rounded-b-md bg-tinta px-2.5 py-0.5 text-[0.6875rem] font-semibold tracking-wide text-papel"
+        >
+          Modo demo · dados fictícios
         </div>
       )}
     </AuthProvider>
