@@ -4,6 +4,7 @@ import { GradeRifas } from "../components/rifa/GradeRifas";
 import { ModalCadastroRifa } from "../components/rifa/ModalCadastroRifa";
 import { DetalhesNumeroModal } from "../components/rifa/DetalhesNumeroModal";
 import { ResumoRifas } from "../components/rifa/ResumoRifas";
+import { CompradoresRifa } from "../components/rifa/CompradoresRifa";
 import { ComprasRifa } from "../components/rifa/ComprasRifa";
 import { AlertasRifa } from "../components/rifa/AlertasRifa";
 import type { Rifa, ResumoRifas as Resumo } from "../types/rifa.type";
@@ -172,6 +173,11 @@ const RifaSolidaria: React.FC = () => {
       <AlertasRifa baseUrl={BASEURL} />
 
       <ResumoRifas resumo={resumo} isLoading={isLoading} baseUrl={BASEURL} onAtualizado={fetchResumo} />
+
+      {/* Só com os dois carregados: sem eles, a contagem sairia errada. */}
+      {!isLoading && !erro && resumo && (
+        <CompradoresRifa rifas={rifas} pendentes={resumo.listas?.pendentesEscolha ?? []} />
+      )}
 
       {/* 2. Busca + alternância de visualização */}
       <div className="mb-6 flex flex-wrap items-end gap-4 rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
