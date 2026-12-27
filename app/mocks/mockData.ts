@@ -258,6 +258,8 @@ export const rifasMock = (): Rifa[] => NUMEROS_OCUPADOS.map((claimedNumber, i) =
     // Alguns sem e-mail, como acontece no cadastro manual (campo opcional).
     email: i % 4 === 3 ? "" : `${usuario}@exemplo.com`,
     status: STATUS[i % STATUS.length],
+    // Cadastros manuais e antigos não têm data; alguns pagaram depois do prazo.
+    dataPagamento: i % 6 === 5 ? null : i % 11 === 10 ? "2026-12-26T13:00:00.000Z" : `2026-${i % 2 ? "09" : "11"}-15T15:00:00.000Z`,
   };
 });
 
